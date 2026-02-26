@@ -1099,8 +1099,18 @@ function checkLab(choiceIndex) {
         fb.style.opacity = "1"; 
         
         if (streak === 5) {
-            confetti(); 
-            streak = 0; 
+            confetti();
+            // Show reward leaf (cycles 1-4)
+            const leafNum = ((streak / 5 - 1) % 4) + 1;
+            const leafImg = document.createElement('img');
+            leafImg.src = `plants/leaf${leafNum}.png`;
+            leafImg.alt = 'Leaf';
+            leafImg.style.width = '32px';
+            leafImg.style.display = 'block';
+            leafImg.style.margin = '8px auto';
+            const box = document.getElementById('lab-box');
+            box.querySelector('.btn')?.after(leafImg);
+            streak = 0;
             xp += 100;
         } 
         
